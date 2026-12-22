@@ -1,0 +1,9 @@
+flask>=3.0
+gunicorn>=22.0; platform_system != "Windows"
+waitress>=3.0; platform_system == "Windows"
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.10
+joblib>=1.4
+matplotlib>=3.8
+pytest>=8.0

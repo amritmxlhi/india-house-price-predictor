@@ -1,0 +1,12 @@
+# Render Blueprint: one-click free hosting. See README, "Live demo".
+services:
+  - type: web
+    name: india-house-price-predictor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python -m src.generate_data && python -m src.train --no-tune
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3

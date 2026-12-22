@@ -1,0 +1,35 @@
+{
+  "rows_used": 5214,
+  "rows_dropped_implausible": 10,
+  "n_test": 1043,
+  "features": [
+    "city",
+    "area_sqft",
+    "bhk",
+    "bathrooms",
+    "floor",
+    "age_years"
+  ],
+  "results": {
+    "City median price/sq ft x area": {
+      "mae": 11827247.680695968,
+      "r2": 0.23849166758210327,
+      "median_ape": 32.04633204633205
+    },
+    "Median price": {
+      "mae": 16520977.948226271,
+      "r2": -0.07865958091342562,
+      "median_ape": 52.83018867924534
+    },
+    "Ridge regression": {
+      "mae": 7553159.461926324,
+      "r2": 0.739069854532302,
+      "median_ape": 20.48938515633416
+    },
+    "Gradient boosting": {
+      "mae": 4703603.5592938,
+      "r2": 0.8721267491868894,
+      "median_ape": 13.204563980052853
+    }
+  }
+}

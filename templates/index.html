@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>India house price predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <h1>India house price predictor</h1>
+    <p>Describe a property and get an estimate in lakh and crore, with a likely range.</p>
+  </header>
+
+  {% if not meta.model %}
+  <p class="banner" role="alert">The model isn’t trained yet. Run <code>python -m src.train</code>, then restart the app.</p>
+  {% endif %}
+
+  <main class="layout">
+    <form id="form" novalidate autocomplete="off">
+      <fieldset>
+        <legend>Location</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="city">City</label>
+            <select id="city" name="city">
+              {% for c in meta.choices.city %}<option {{ 'selected' if c == 'Bengaluru' }}>{{ c }}</option>{% endfor %}
+            </select>
+            <p class="error" id="err-city"></p>
+          </div>
+          <div class="field">
+            <label for="locality_tier">Locality</label>
+            <select id="locality_tier" name="locality_tier">
+              {% for t in meta.choices.locality_tier %}<option {{ 'selected' if t == 'Mid-range' }}>{{ t }}</option>{% endfor %}
+            </select>
+            <p class="error" id="err-locality_tier"></p>
+          </div>
+        </div>
+        <p class="help">Premium means prime, well-connected areas; budget means outer or less developed areas.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Property</legend>
+        <div class="field">
+          <label for="property_type">Type</label>
+          <select id="property_type" name="property_type">
+            {% for t in meta.choices.property_type %}<option>{{ t }}</option>{% endfor %}
+          </select>
+          <p class="error" id="err-property_type"></p>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="area_sqft">Built-up area (sq ft)</label>
+            <input id="area_sqft" name="area_sqft" type="number" inputmode="numeric" value="1200" min="250" max="10000">
+            <p class="error" id="err-area_sqft"></p>
+          </div>
+          <div class="field">
+            <label for="age_years">Age (years) <span class="hint">optional</span></label>
+            <input id="age_years" name="age_years" type="number" inputmode="numeric" value="5" min="0" max="60">
+            <p class="error" id="err-age_years"></p>
+          </div>
+          <div class="field">
+            <label for="bhk">BHK</label>
+            <input id="bhk" name="bhk" type="number" inputmode="numeric" value="2" min="1" max="7">
+            <p class="error" id="err-bhk"></p>
+          </div>
+          <div class="field">
+            <label for="bathrooms">Bathrooms</label>
+            <input id="bathrooms" name="bathrooms" type="number" inputmode="numeric" value="2" min="1" max="8">
+            <p class="error" id="err-bathrooms"></p>
+          </div>
+          <div class="field">
+            <label for="floor">Floor</label>
+            <input id="floor" name="floor" type="number" inputmode="numeric" value="4" min="0" max="80">
+            <p class="error" id="err-floor"></p>
+          </div>
+          <div class="field">
+            <label for="total_floors">Floors in building</label>
+            <input id="total_floors" name="total_floors" type="number" inputmode="numeric" value="10" min="0" max="80">
+            <p class="error" id="err-total_floors"></p>
+          </div>
+        </div>
+        <p class="help">Ground floor is 0. For a G+10 building, enter 10 floors. For an independent house, use floor 0.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Furnishing and amenities</legend>
+        <div class="field">
+          <span class="label" id="furnishing-label">Furnishing</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="furnishing-label">
+            {% for f in meta.choices.furnishing %}
+            <input type="radio" id="furn{{ loop.index }}" name="furnishing" value="{{ f }}" {{ 'checked' if f == 'Semi-Furnished' }}>
+            <label for="furn{{ loop.index }}">{{ f }}</label>
+            {% endfor %}
+          </div>
+          <p class="error" id="err-furnishing"></p>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="parking">Car parking spots <span class="hint">optional</span></label>
+            <input id="parking" name="parking" type="number" inputmode="numeric" value="1" min="0" max="5">
+            <p class="error" id="err-parking"></p>
+          </div>
+        </div>
+        <div class="checks">
+          <div class="check"><input id="has_lift" name="has_lift" type="checkbox" checked><label for="has_lift">Lift</label></div>
+          <div class="check"><input id="gated_society" name="gated_society" type="checkbox" checked><label for="gated_society">Gated society</label></div>
+          <div class="check"><input id="near_metro" name="near_metro" type="checkbox"><label for="near_metro">Near metro station</label></div>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="submit">Estimate price</button>
+    </form>
+
+    <section id="result" class="sheet" aria-live="polite" aria-label="Price estimate">
+      <p class="empty">Fill in the details and select <strong>Estimate price</strong>. After the first estimate, changing any detail updates it automatically.</p>
+    </section>
+  </main>
+
+  <footer class="facts">
+    {% if meta.model %}
+    <p>Model: {{ meta.model.name }}, trained on {{ '{:,}'.format(meta.model.rows) }} properties ({{ meta.model.data_source }} data), scikit-learn {{ meta.model.sklearn_version }}.
+       Typical error on unseen properties: about {{ meta.model.median_error_pct }}% (R² {{ meta.model.r2 }}).
+       Estimates are for learning and exploration, not a valuation or a basis for buying, selling or lending.</p>
+    {% endif %}
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

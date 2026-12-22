@@ -1,0 +1,201 @@
+{
+  "model_name": "Gradient boosting (tuned)",
+  "best_params": {
+    "min_samples_leaf": 10,
+    "max_leaf_nodes": 15,
+    "max_iter": 800,
+    "learning_rate": 0.03,
+    "l2_regularization": 0.1
+  },
+  "trained_at": "2026-12-22T05:33:00+00:00",
+  "sklearn_version": "1.10.0",
+  "data_source": "synthetic",
+  "n_rows": 15000,
+  "n_train": 12000,
+  "n_test": 3000,
+  "cv_results": {
+    "Ridge regression": {
+      "mae_mean": 1404301.8040741596,
+      "mae_std": 17580.24417520956,
+      "r2_mean": 0.9492665177753192
+    },
+    "Random forest": {
+      "mae_mean": 1584913.2067431272,
+      "mae_std": 43179.817392084195,
+      "r2_mean": 0.9128989529765397
+    },
+    "Gradient boosting": {
+      "mae_mean": 1157866.6785862832,
+      "mae_std": 36097.54267218714,
+      "r2_mean": 0.9586037465516029
+    },
+    "Gradient boosting (tuned)": {
+      "mae_mean": 1135189.967001918,
+      "mae_std": 32421.282165898207,
+      "r2_mean": 0.960892965448026
+    }
+  },
+  "test_metrics": {
+    "mae": 1133213.7819344273,
+    "rmse": 1878709.394440687,
+    "r2": 0.965083306615128,
+    "mape": 8.858387379511562,
+    "median_ape": 7.301876391696354
+  },
+  "baseline_test_mae": 6367166.666666667,
+  "interval": {
+    "level": 0.8,
+    "lower_ratio": 0.8692917610628902,
+    "upper_ratio": 1.1508894660272764,
+    "test_coverage": 0.7953333333333333
+  },
+  "by_city": {
+    "Mumbai": {
+      "n": 290,
+      "median_ape": 7.180173965847914,
+      "coverage": 0.8068965517241379
+    },
+    "Delhi": {
+      "n": 320,
+      "median_ape": 7.8855662726174,
+      "coverage": 0.796875
+    },
+    "Gurugram": {
+      "n": 168,
+      "median_ape": 7.484148173635017,
+      "coverage": 0.7440476190476191
+    },
+    "Noida": {
+      "n": 176,
+      "median_ape": 6.186534968713467,
+      "coverage": 0.8181818181818182
+    },
+    "Bengaluru": {
+      "n": 376,
+      "median_ape": 7.290965848808417,
+      "coverage": 0.7898936170212766
+    },
+    "Hyderabad": {
+      "n": 269,
+      "median_ape": 7.700021696298995,
+      "coverage": 0.7843866171003717
+    },
+    "Pune": {
+      "n": 254,
+      "median_ape": 6.377931836696846,
+      "coverage": 0.8267716535433071
+    },
+    "Chennai": {
+      "n": 207,
+      "median_ape": 6.800911309199528,
+      "coverage": 0.8067632850241546
+    },
+    "Kolkata": {
+      "n": 194,
+      "median_ape": 6.772121677041179,
+      "coverage": 0.8144329896907216
+    },
+    "Ahmedabad": {
+      "n": 156,
+      "median_ape": 7.494986717761826,
+      "coverage": 0.7948717948717948
+    },
+    "Chandigarh": {
+      "n": 120,
+      "median_ape": 7.486582869867018,
+      "coverage": 0.825
+    },
+    "Ludhiana": {
+      "n": 120,
+      "median_ape": 6.738772090487808,
+      "coverage": 0.7833333333333333
+    },
+    "Jaipur": {
+      "n": 114,
+      "median_ape": 7.956631676658486,
+      "coverage": 0.7719298245614035
+    },
+    "Lucknow": {
+      "n": 117,
+      "median_ape": 8.615414269721313,
+      "coverage": 0.7435897435897436
+    },
+    "Kochi": {
+      "n": 119,
+      "median_ape": 7.163984540850646,
+      "coverage": 0.7815126050420168
+    }
+  },
+  "feature_ranges": {
+    "area_sqft": [
+      300.0,
+      7090.0
+    ],
+    "age_years": [
+      0.0,
+      45.0
+    ],
+    "area_per_bhk": [
+      292.0,
+      986.0
+    ]
+  },
+  "feature_importance": [
+    {
+      "feature": "area_sqft",
+      "importance": 5740345.339802014
+    },
+    {
+      "feature": "city",
+      "importance": 4713886.351059422
+    },
+    {
+      "feature": "locality_tier",
+      "importance": 2580176.3056043326
+    },
+    {
+      "feature": "age_years",
+      "importance": 664654.2907310283
+    },
+    {
+      "feature": "property_type",
+      "importance": 324729.8759852652
+    },
+    {
+      "feature": "floor",
+      "importance": 107109.35214169812
+    },
+    {
+      "feature": "bhk",
+      "importance": 98775.35905327406
+    },
+    {
+      "feature": "gated_society",
+      "importance": 69829.96804616135
+    },
+    {
+      "feature": "has_lift",
+      "importance": 46696.031597275614
+    },
+    {
+      "feature": "parking",
+      "importance": 43399.35433627502
+    },
+    {
+      "feature": "near_metro",
+      "importance": 42204.19661433222
+    },
+    {
+      "feature": "furnishing",
+      "importance": 32638.499076665474
+    },
+    {
+      "feature": "bathrooms",
+      "importance": 3245.022437151894
+    },
+    {
+      "feature": "total_floors",
+      "importance": 774.2060732165817
+    }
+  ]
+}
